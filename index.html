@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuka Santosh Kumar - Interactive Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfbf7;
+            /* Warm neutral background */
+            color: #1f2937;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-tag {
+            transition: background-color 0.2s;
+        }
+
+        .skill-tag:hover {
+            background-color: #e5e7eb;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+    <!-- Chosen Palette: Warm Neutral Foundation (#fdfbf7) with Teal Accents (#0d9488) and Slate Text (#1f2937). Creates a calm, professional, and modern developer aesthetic. -->
+
+    <!-- Application Structure Plan:
+         1. Header/Nav: Quick identity and a "Live State Demo" counter to prove the State Management skill mentioned in the resume.
+         2. Hero Section: Summarizes the Professional Summary with a dynamic typing effect.
+         3. Analytics Dashboard (Skills): Visualizes the Technical Skills using Chart.js to allow quick comparison of proficiency.
+         4. Project Lab: Interactive cards for the Projects. Crucially, the 'E-Commerce' card includes a functional button that updates the app state, directly demonstrating the 'DOM Manipulation' and 'LocalStorage' skills listed.
+         5. Timeline (Education): A vertical layout to clearly display the educational path.
+         6. Footer: Contact links.
+         Rationale: This structure moves beyond a static list to a 'Show, Don't Just Tell' approach, proving the candidate's frontend capabilities through the medium itself.
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Skills Matrix (Radar Chart): Goal: Compare. Shows the balance between Languages, Web Tech, and Tools.
+         - Proficiency Bars (Bar Chart): Goal: Inform. Detailed breakdown of specific language proficiency.
+         - Project Cards (Interactive DOM): Goal: Inform & Demonstrate. Users can 'test' the logic described in the resume text.
+         - Timeline: Goal: Inform. Clear chronological flow for Education.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <!-- Navigation / Header -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center gap-2">
+                        <div
+                            class="h-8 w-8 bg-teal-600 rounded-lg flex items-center justify-center text-white font-bold text-lg">
+                            N</div>
+                        <span class="font-bold text-xl tracking-tight text-gray-900">Nuka Santosh Kumar</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Live State Demo Widget -->
+                    <div class="hidden md:flex items-center bg-teal-50 px-3 py-1 rounded-full border border-teal-100"
+                        title="Demonstrating LocalStorage Skill">
+                        <span class="text-xs font-semibold text-teal-800 uppercase tracking-wider mr-2">Cart State
+                            Demo:</span>
+                        <span id="cart-count" class="font-bold text-teal-600 text-lg">0</span>
+                    </div>
+                    <a href="#contact"
+                        class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">Contact
+                        Me</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+
+        <!-- Section 1: Hero / Professional Summary -->
+        <section class="mb-12 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <div class="lg:col-span-2">
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">Frontend Developer</h1>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">Secunderabad,
+                            Telangana</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">+91-9100394640</span>
+                        <span
+                            class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">santoshnuka4@gmail.com</span>
+                    </div>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-6" id="summary-text">
+                        <!-- Content populated via JS -->
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://github.com/santoshkumarnuka" target="_blank"
+                            class="flex items-center gap-2 text-gray-700 hover:text-black font-medium transition-colors">
+                            <span>GitHub Profile</span>
+                            <span>&rarr;</span>
+                        </a>
+                        <a href="https://linkedin.com/in/santosh-nuka-071372254" target="_blank"
+                            class="flex items-center gap-2 text-blue-700 hover:text-blue-900 font-medium transition-colors">
+                            <span>LinkedIn Profile</span>
+                            <span>&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="bg-teal-50 rounded-xl p-6 border border-teal-100 h-full flex flex-col justify-center items-center text-center">
+                    <h3 class="text-teal-900 font-bold text-lg mb-2">Core Focus</h3>
+                    <div class="space-y-2 w-full">
+                        <div class="w-full bg-white rounded-lg p-2 shadow-sm text-sm font-medium text-gray-700">
+                            Responsive Design</div>
+                        <div class="w-full bg-white rounded-lg p-2 shadow-sm text-sm font-medium text-gray-700">DOM
+                            Manipulation</div>
+                        <div class="w-full bg-white rounded-lg p-2 shadow-sm text-sm font-medium text-gray-700">State
+                            Management</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Technical Skills Analytics -->
+        <section class="mb-12">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Technical Proficiency</h2>
+                <p class="text-gray-500 text-sm mt-1">A visual breakdown of my technical stack and expertise levels.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Chart 1: Core Technologies -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 text-center">Languages & Scripting</h3>
+                    <div class="chart-container">
+                        <canvas id="languagesChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2: Web Tech Radar -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 card-hover">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 text-center">Web Capabilities & Tools</h3>
+                    <div class="chart-container">
+                        <canvas id="capabilitiesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Tags -->
+            <div class="mt-6 flex flex-wrap gap-2 justify-center">
+                <div class="text-sm font-semibold text-gray-400 mr-2 py-1">Toolkit:</div>
+                <span
+                    class="skill-tag px-3 py-1 bg-white border border-gray-200 rounded-md text-sm text-gray-600 cursor-default">Git</span>
+                <span
+                    class="skill-tag px-3 py-1 bg-white border border-gray-200 rounded-md text-sm text-gray-600 cursor-default">GitHub</span>
+                <span
+                    class="skill-tag px-3 py-1 bg-white border border-gray-200 rounded-md text-sm text-gray-600 cursor-default">VS
+                    Code</span>
+                <span
+                    class="skill-tag px-3 py-1 bg-white border border-gray-200 rounded-md text-sm text-gray-600 cursor-default">Chrome
+                    DevTools</span>
+                <span
+                    class="skill-tag px-3 py-1 bg-white border border-gray-200 rounded-md text-sm text-gray-600 cursor-default">REST
+                    APIs</span>
+            </div>
+        </section>
+
+        <!-- Section 3: Project Lab (Interactive) -->
+        <section id="projects" class="mb-12">
+            <div class="mb-6 flex justify-between items-end">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Project Lab</h2>
+                    <p class="text-gray-500 text-sm mt-1">Interactive showcases of my development work.</p>
+                </div>
+                <!-- Filter Controls -->
+                <div class="hidden sm:flex space-x-2 bg-gray-100 p-1 rounded-lg">
+                    <button class="px-3 py-1 text-sm font-medium bg-white shadow-sm rounded-md text-gray-800"
+                        onclick="filterProjects('all')">All</button>
+                    <button class="px-3 py-1 text-sm font-medium text-gray-500 hover:text-gray-800"
+                        onclick="filterProjects('js')">Vanilla JS</button>
+                    <button class="px-3 py-1 text-sm font-medium text-gray-500 hover:text-gray-800"
+                        onclick="filterProjects('design')">Design</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+                <!-- Project 1: E-Commerce -->
+                <article
+                    class="bg-white rounded-xl overflow-hidden border border-gray-200 card-hover flex flex-col h-full project-card"
+                    data-category="js">
+                    <div class="bg-gradient-to-r from-teal-500 to-emerald-500 h-2"></div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">E-Commerce Web App</h3>
+                            <a href="https://github.com/santoshkumarnuka" target="_blank"
+                                class="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded text-gray-600 transition-colors">GitHub</a>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 flex-grow">
+                            A scalable, single-page shopping application built with a modular component-based structure.
+                        </p>
+
+                        <div class="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-100">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Key Engineering
+                            </h4>
+                            <ul class="text-sm space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="text-teal-500 mr-2">&#10003;</span>
+                                    <span><strong>Architecture:</strong> 100% component-based Vanilla JS.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-teal-500 mr-2">&#10003;</span>
+                                    <span><strong>Persistence:</strong> Custom LocalStorage solution for cart
+                                        data.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-teal-500 mr-2">&#10003;</span>
+                                    <span><strong>State Management:</strong> Real-time DOM synchronization.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Interactive Demo Section -->
+                        <div class="mt-auto pt-4 border-t border-gray-100">
+                            <p class="text-xs text-gray-500 mb-2 italic">Interactive Resume Feature:</p>
+                            <button id="demo-btn"
+                                class="w-full bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2">
+                                <span>Add to Test Cart</span>
+                                <span class="bg-teal-500 px-2 py-0.5 rounded text-xs text-white" id="btn-count">0</span>
+                            </button>
+                            <p class="text-xs text-center text-teal-600 mt-2 hidden" id="demo-feedback">State updated &
+                                Saved to LocalStorage!</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Portfolio -->
+                <article
+                    class="bg-white rounded-xl overflow-hidden border border-gray-200 card-hover flex flex-col h-full project-card"
+                    data-category="design">
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2"></div>
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-gray-900">Portfolio Website</h3>
+                            <a href="https://github.com/santoshkumarnuka" target="_blank"
+                                class="text-xs bg-gray-100 hover:bg-gray-200 px-2 py-1 rounded text-gray-600 transition-colors">GitHub</a>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 flex-grow">
+                            Personal portfolio site showcasing technical skills, focused on semantic HTML and modern CSS
+                            animations.
+                        </p>
+
+                        <div class="bg-gray-50 rounded-lg p-4 mb-4 border border-gray-100">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-wide mb-2">Key Engineering
+                            </h4>
+                            <ul class="text-sm space-y-2 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="text-indigo-500 mr-2">&#10003;</span>
+                                    <span><strong>Performance:</strong> High Lighthouse scores via asset
+                                        optimization.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-indigo-500 mr-2">&#10003;</span>
+                                    <span><strong>Accessibility:</strong> Semantic HTML5 structure.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-indigo-500 mr-2">&#10003;</span>
+                                    <span><strong>Compatibility:</strong> Verified across Chrome, Firefox, and
+                                        Edge.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-auto pt-4 border-t border-gray-100 flex flex-wrap gap-2">
+                            <span
+                                class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-100">Semantic
+                                HTML</span>
+                            <span
+                                class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-100">CSS
+                                Animation</span>
+                            <span
+                                class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-100">SEO</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 4: Education & Certifications Timeline -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6">Education Timeline</h2>
+            <div class="relative border-l-2 border-gray-200 ml-3 space-y-8">
+
+                <!-- Timeline Item -->
+                <div class="mb-8 ml-6">
+                    <span
+                        class="absolute flex items-center justify-center w-6 h-6 bg-teal-100 rounded-full -left-3 ring-4 ring-white">
+                        <span class="w-3 h-3 bg-teal-600 rounded-full"></span>
+                    </span>
+                    <h3 class="flex items-center mb-1 text-lg font-semibold text-gray-900">Bachelor of Technology (CSE)
+                    </h3>
+                    <time class="block mb-2 text-sm font-normal leading-none text-gray-400">2021 – 2025
+                        (Expected)</time>
+                    <p class="mb-2 text-base font-normal text-gray-500">Sri Venkateswara Engineering College (JNTU-GV)
+                    </p>
+                    <div class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm inline-block">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">Relevant
+                            Coursework:</span>
+                        <div class="mt-2 flex flex-wrap gap-2">
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Web Technologies</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Data Structures</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">Algorithms</span>
+                            <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">DBMS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Soft Skills Grid (Bonus) -->
+        <section class="mb-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-teal-50 p-4 rounded-lg text-center border border-teal-100">
+                    <div class="text-2xl mb-1">🧩</div>
+                    <div class="font-medium text-teal-900 text-sm">Problem Solving</div>
+                </div>
+                <div class="bg-teal-50 p-4 rounded-lg text-center border border-teal-100">
+                    <div class="text-2xl mb-1">🤝</div>
+                    <div class="font-medium text-teal-900 text-sm">Team Collaboration</div>
+                </div>
+                <div class="bg-teal-50 p-4 rounded-lg text-center border border-teal-100">
+                    <div class="text-2xl mb-1">⏱️</div>
+                    <div class="font-medium text-teal-900 text-sm">Time Management</div>
+                </div>
+                <div class="bg-teal-50 p-4 rounded-lg text-center border border-teal-100">
+                    <div class="text-2xl mb-1">🦎</div>
+                    <div class="font-medium text-teal-900 text-sm">Adaptability</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white mt-auto py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold mb-4">Let's Build Something Together</h2>
+            <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+                I am eager to leverage my skills in React and modern web technologies to contribute to innovative
+                engineering teams.
+            </p>
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="mailto:santoshnuka4@gmail.com"
+                    class="px-6 py-3 bg-teal-600 hover:bg-teal-700 rounded-lg font-medium transition-colors">Email
+                    Me</a>
+                <a href="https://linkedin.com/in/santosh-nuka-071372254"
+                    class="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-medium transition-colors">LinkedIn</a>
+            </div>
+            <p class="text-gray-500 text-sm">&copy; 2025 Nuka Santosh Kumar. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Implementation -->
+    <script>
+        // Data Store based on Resume
+        const resumeData = {
+            summary: "Results-oriented Computer Science graduate with a strong foundation in Frontend Development. Proficient in building responsive, user-centric web applications using HTML5, CSS3, and JavaScript (ES6+). Demonstrated expertise in DOM manipulation and state management through hands-on project implementation.",
+            skills: {
+                languages: { labels: ['JavaScript (ES6+)', 'HTML5', 'CSS3', 'Java', 'C'], values: [90, 95, 90, 75, 65] },
+                webTech: { labels: ['Responsive Design', 'DOM Manipulation', 'LocalStorage API', 'JSON/REST'], values: [90, 85, 90, 80] }
+            }
+        };
+
+        // 1. Dynamic Text Typing Effect for Summary
+        const summaryElement = document.getElementById('summary-text');
+        let i = 0;
+        const speed = 15; // Speed in ms
+
+        function typeWriter() {
+            if (i < resumeData.summary.length) {
+                summaryElement.innerHTML += resumeData.summary.charAt(i);
+                i++;
+                setTimeout(typeWriter, speed);
+            }
+        }
+
+        // 2. Chart.js Initialization
+        function initCharts() {
+            // Chart 1: Languages (Bar Chart)
+            const ctx1 = document.getElementById('languagesChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: resumeData.skills.languages.labels,
+                    datasets: [{
+                        label: 'Proficiency Level',
+                        data: resumeData.skills.languages.values,
+                        backgroundColor: 'rgba(13, 148, 136, 0.7)', // Teal
+                        borderColor: 'rgba(13, 148, 136, 1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: { display: false },
+                            grid: { display: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // Chart 2: Web Capabilities (Radar Chart)
+            const ctx2 = document.getElementById('capabilitiesChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'radar',
+                data: {
+                    labels: resumeData.skills.webTech.labels,
+                    datasets: [{
+                        label: 'Skill Strength',
+                        data: resumeData.skills.webTech.values,
+                        fill: true,
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)', // Indigo
+                        borderColor: 'rgb(99, 102, 241)',
+                        pointBackgroundColor: 'rgb(99, 102, 241)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(99, 102, 241)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false } // Hide numbers for cleaner look
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // 3. Interactive State Management Demo (Mini-App Logic)
+        // This demonstrates the resume's claim of "State Management" and "LocalStorage API"
+        const demoBtn = document.getElementById('demo-btn');
+        const cartCountDisplay = document.getElementById('cart-count');
+        const btnCountDisplay = document.getElementById('btn-count');
+        const feedbackMsg = document.getElementById('demo-feedback');
+
+        // Initialize state from LocalStorage or default to 0
+        let cartState = {
+            items: parseInt(localStorage.getItem('resume_demo_cart_count')) || 0
+        };
+
+        // Render initial state
+        function renderState() {
+            cartCountDisplay.textContent = cartState.items;
+            btnCountDisplay.textContent = cartState.items;
+        }
+
+        // Event Listener
+        demoBtn.addEventListener('click', () => {
+            // Update State
+            cartState.items += 1;
+
+            // Persist State (LocalStorage API skill)
+            localStorage.setItem('resume_demo_cart_count', cartState.items);
+
+            // Render (DOM Manipulation skill)
+            renderState();
+
+            // UX Feedback
+            feedbackMsg.classList.remove('hidden');
+            demoBtn.classList.add('bg-teal-800');
+            setTimeout(() => {
+                feedbackMsg.classList.add('hidden');
+                demoBtn.classList.remove('bg-teal-800');
+            }, 2000);
+        });
+
+        // 4. Project Filtering Logic
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            typeWriter();
+            initCharts();
+            renderState();
+        });
+
+    </script>
+</body>
+
+</html>
